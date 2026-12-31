@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f7">
+
+  <title>Signal — Video insights</title>
+
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-bottom: 24px;
+    }
+
+    .nav-link.active {
+      cursor: default;
+    }
+
+    .content {
+      padding-top: 50px;
+    }
+
+    .input-row {
+      margin-bottom: 14px;
+    }
+
+    .language-field {
+      width: 176px;
+    }
+
+    .language-picker {
+      position: relative;
+    }
+
+    .language-trigger {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 49px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: white;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .language-trigger:hover,
+    .language-trigger[aria-expanded="true"] {
+      background: #f6faf8;
+      border-color: var(--line);
+    }
+
+    .language-trigger svg {
+      width: 19px;
+      height: 19px;
+      color: #74847f;
+      flex-shrink: 0;
+    }
+
+    .language-chevron {
+      margin-left: auto;
+      width: 15px !important;
+      height: 15px !important;
+    }
+
+    .language-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      min-width: 100%;
+      padding: 5px;
+      background: white;
+      border: 1px solid #dce6e2;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px #122c281a;
+      z-index: 30;
+    }
+
+    .language-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      white-space: nowrap;
+      padding: 9px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .language-option:hover,
+    .language-option.selected {
+      background: #d5eee6;
+    }
+
+    .option-check {
+      visibility: hidden;
+      color: #086e62;
+    }
+
+    .language-option.selected .option-check {
+      visibility: visible;
+    }
+
+    .input-card details {
+      border-top: 1px dashed var(--line);
+      border-bottom: 0;
+      margin: 19px 0 0;
+      padding: 13px 0 0;
+    }
+
+    .input-card details[open] .detail-arrow {
+      transform: rotate(90deg);
+    }
+
+    .input-card .form-footer {
+      margin-top: 17px;
+    }
+
+    @media (max-width: 710px) {
+      .content {
+        padding-top: 26px;
+      }
+
+      .sidebar-bottom {
+        margin: 0;
+        padding-bottom: 0;
+      }
+
+      .language-field {
+        width: 100%;
+      }
+
+      .language-trigger {
+        min-height: 45px;
+        border-color: var(--line);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <a href="/" class="brand" aria-label="Signal home">
+      <span class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </span>
+
+      <span>
+        signal<span class="brand-period">.</span>
+      </span>
+    </a>
+
+    <div class="nav-area">
+
+      <div class="nav-link active">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7">
+
+          <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 14v5m-2.5-2.5h5"/>
+
+        </svg>
+
+        Video insights
+
+      </div>
+
+    </div>
+
+    <div class="sidebar-note">
+
+      <div class="sidebar-note-icon">◎</div>
+
+      <strong>Make every minute count.</strong>
+
+      <p>Understand the ideas, in the language you prefer.</p>
+
+      <div class="mini-wave" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i>
+      </div>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <button class="nav-link help-link"
+              id="helpButton"
+              type="button">
+
+        <span class="help-icon">?</span>
+
+        How it works
+
+        <span class="nav-arrow">›</span>
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main" id="workspace">
+
+    <div class="content">
+
+      <section class="intro">
+
+        <div class="eyebrow">
+          <span></span> VIDEO, UNDERSTOOD
+        </div>
+
+        <h1>
+          Listen less.
+          <br class="small-only">
+          <span>Understand more.</span>
+        </h1>
+
+        <p>
+          Turn a YouTube video into a transcript,
+          a translation, and the key ideas worth keeping.
+        </p>
+
+      </section>
+
+
+      <!-- VIDEO INPUT -->
+
+      <section class="card input-card"
+               aria-labelledby="formHeading">
+
+        <div class="card-heading">
+
+          <div class="icon-tile">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+              <path d="M10 7H7a5 5 0 000 10h3m4-10h3a5 5 0 010 10h-3M8 12h8"/>
+
+            </svg>
+
+          </div>
+
+          <div>
+
+            <h2 id="formHeading">
+              Start with a video
+            </h2>
+
+            <p>
+              One link. Everything you need to understand it.
+            </p>
+
+          </div>
+
+          <span class="youtube-label">
+            <span>▶</span> YouTube
+          </span>
+
+        </div>
+
+
+        <form id="videoForm" novalidate>
+
+          <div class="input-row">
+
+            <label class="field url-field">
+
+              <span>YouTube video URL</span>
+
+              <div class="input-wrap">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                  <path d="M10 7H7a5 5 0 000 10h3m4-10h3a5 5 0 010 10h-3M8 12h8"/>
+
+                </svg>
+
+                <input
+                  id="url"
+                  type="url"
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  autocomplete="off">
+
+              </div>
+
+            </label>
+
+
+            <!-- LANGUAGE DROPDOWN -->
+
+            <div class="field language-field">
+
+              <span id="languageLabelText">
+                Output language
+              </span>
+
+              <div class="language-picker"
+                   id="languagePicker">
+
+                <select id="language" hidden>
+                  <option value="en">English</option>
+                  <option value="ar">العربية · Arabic</option>
+                </select>
+
+                <button type="button"
+                        id="languageTrigger"
+                        class="language-trigger"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-controls="languageMenu"
+                        aria-labelledby="languageLabelText languageCurrent">
+
+                  <svg viewBox="0 0 24 24"
+                       fill="none"
+                       stroke="currentColor"
+                       stroke-width="1.6">
+
+                    <circle cx="12" cy="12" r="9"/>
+
+                    <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+
+                  </svg>
+
+                  <span id="languageCurrent">
+                    English
+                  </span>
+
+                  <svg class="language-chevron"
+                       viewBox="0 0 16 16"
+                       fill="none"
+                       stroke="currentColor"
+                       stroke-width="1.5">
+
+                    <path d="m4 6 4 4 4-4"/>
+
+                  </svg>
+
+                </button>
+
+
+                <div id="languageMenu"
+                     class="language-menu"
+                     role="listbox"
+                     aria-labelledby="languageLabelText"
+                     hidden>
+
+                  <button type="button"
+                          class="language-option selected"
+                          data-value="en"
+                          role="option"
+                          aria-selected="true">
+
+                    English
+                    <span class="option-check">✓</span>
+
+                  </button>
+
+                  <button type="button"
+                          class="language-option"
+                          data-value="ar"
+                          role="option"
+                          aria-selected="false">
+
+                    العربية · Arabic
+                    <span class="option-check">✓</span>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- GENERATE BUTTON -->
+
+          <div id="formError"
+               class="error-message"
+               role="alert"
+               hidden>
+          </div>
+
+          <button class="primary"
+                  id="generateButton"
+                  type="submit">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7">
+
+              <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 14v5m-2.5-2.5h5M5 3v4M3 5h4"/>
+
+            </svg>
+
+            <span>Generate insights</span>
+
+            <span class="button-arrow">→</span>
+
+          </button>
+
+
+          <div class="form-footer">
+
+            <span>
+              <span class="shield">◇</span>
+              Authorized content · Timestamped results
+            </span>
+
+            <button type="button"
+                    class="text-button"
+                    id="exampleButton">
+
+              Try an example <span>→</span>
+
+            </button>
+
+          </div>
+
+
+          <!-- MANUAL TRANSCRIPT -->
+
+          <details id="transcriptDetails">
+
+            <summary>
+
+              <span class="document-icon">▤</span>
+
+              Already have a transcript?
+
+              <span class="detail-arrow">›</span>
+
+            </summary>
+
+            <div class="manual-content">
+
+              <label for="manualTranscript">
+                Paste a timestamped transcript
+              </label>
+
+              <p>
+                Use text you have permission to process.
+                Pasted text takes priority over the video link.
+              </p>
+
+              <textarea
+                id="manualTranscript"
+                rows="6"
+                maxlength="45000"
+                placeholder="[00:00] Your first transcript segment&#10;[00:38] The next idea in the video&#10;[01:32] Another important point&#10;[02:36] The final takeaway"></textarea>
+
+              <small>
+                One segment per line · [MM:SS] or [HH:MM:SS]
+                · 45,000 characters max.
+              </small>
+
+            </div>
+
+          </details>
+
+        </form>
+
+      </section>
+
+
+      <!-- FEATURES -->
+
+      <section class="features"
+               aria-label="Available outputs">
+
+        <div>
+
+          <span class="feature-icon">▤</span>
+
+          <div>
+            <strong>Every word, captured</strong>
+            <small>Timestamped transcript</small>
+          </div>
+
+        </div>
+
+        <div>
+
+          <span class="feature-icon language-symbol">文</span>
+
+          <div>
+            <strong>Across languages</strong>
+            <small>English &amp; Arabic translation</small>
+          </div>
+
+        </div>
+
+        <div>
+
+          <span class="feature-icon">✧</span>
+
+          <div>
+            <strong>Ideas that matter</strong>
+            <small>Summary &amp; key takeaways</small>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- RESULTS -->
+
+      <section id="results"
+               class="card results-card"
+               aria-labelledby="resultsHeading">
+
+        <div class="results-header">
+
+          <div>
+
+            <div class="eyebrow muted">
+              YOUR VIDEO, UNDERSTOOD
+            </div>
+
+            <h2 id="resultsHeading">Insights</h2>
+
+          </div>
+
+          <button type="button"
+                  id="newButton"
+                  class="secondary"
+                  hidden>
+
+            <span>＋</span> New video
+
+          </button>
+
+          <span id="readyStatus" class="status-pill">
+            <span></span> Ready when you are
+          </span>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+
+        <div id="emptyState" class="empty-state">
+
+          <div class="wave-art" aria-hidden="true">
+
+            <span class="wave-float float-one">▤</span>
+
+            <div class="bars">
+
+              <i style="--h:22%"></i>
+              <i style="--h:40%"></i>
+              <i style="--h:66%"></i>
+              <i style="--h:38%"></i>
+              <i style="--h:82%"></i>
+              <i style="--h:56%"></i>
+              <i style="--h:100%"></i>
+              <i style="--h:63%"></i>
+              <i style="--h:86%"></i>
+              <i style="--h:48%"></i>
+              <i style="--h:70%"></i>
+              <i style="--h:39%"></i>
+              <i style="--h:52%"></i>
+              <i style="--h:22%"></i>
+
+            </div>
+
+            <span class="wave-float float-two">✧</span>
+
+          </div>
+
+          <h2>Ideas worth keeping.</h2>
+
+          <p>
+            Start with a video above to see its transcript,
+            translation, summary and timestamped key points.
+          </p>
+
+          <button class="text-button"
+                  id="emptyExample">
+
+            See an illustrative example <span>→</span>
+
+          </button>
+
+        </div>
+
+
+        <!-- LOADING STATE -->
+
+        <div id="loadingState"
+             class="loading-state"
+             hidden
+             aria-live="polite">
+
+          <div class="loader">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <h2 id="phaseText">Starting…</h2>
+
+          <p>
+            Long videos may take a little longer.
+            Keep this page open while your request is processed.
+          </p>
+
+        </div>
+
+
+        <!-- ERROR STATE -->
+
+        <div id="errorState"
+             class="empty-state failure"
+             hidden>
+
+          <div class="error-symbol">!</div>
+
+          <h2>Couldn't process this video</h2>
+
+          <p id="errorText"></p>
+
+          <button type="button"
+                  class="secondary"
+                  id="retryButton">
+
+            Try another video
+
+          </button>
+
+        </div>
+
+
+        <!-- RESULT CONTENT -->
+
+        <div id="resultContent" hidden>
+
+          <div class="result-identity">
+
+            <div class="icon-tile video-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7">
+
+                <rect x="3"
+                      y="5"
+                      width="12"
+                      height="14"
+                      rx="2"/>
+
+                <path d="M15 10l6-4v12l-6-4"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+
+              <div class="metadata">
+                <strong id="sourceLabel"></strong>
+                <span id="languageLabel"></span>
+              </div>
+
+              <h3 id="videoTitle"></h3>
+
+              <div id="videoLink"></div>
+
+            </div>
+
+          </div>
+
+          <div id="warningBox"
+               class="warning-box"
+               hidden>
+          </div>
+
+
+          <!-- RESULT TABS -->
+
+          <div class="tabbar">
+
+            <div class="tabs"
+                 role="tablist"
+                 aria-label="Video results">
+
+              <button class="tab active"
+                      data-tab="overview"
+                      role="tab"
+                      aria-selected="true">
+
+                <span>✧</span> Overview
+
+              </button>
+
+              <button class="tab"
+                      data-tab="transcript"
+                      role="tab"
+                      aria-selected="false">
+
+                <span>▤</span> Transcript
+
+              </button>
+
+              <button class="tab"
+                      data-tab="translation"
+                      role="tab"
+                      aria-selected="false">
+
+                <span>文</span> Translation
+
+              </button>
+
+            </div>
+
+            <button class="text-button copy-button"
+                    id="copyButton"
+                    type="button">
+
+              <span>▢</span> Copy text
+
+            </button>
+
+          </div>
+
+
+          <div id="panel"
+               class="panel"
+               role="tabpanel">
+          </div>
+
+
+          <!-- PROCESSING TIME AND COST -->
+
+          <div class="results-footer">
+
+            <span id="timeLabel"></span>
+
+            <span id="costLabel"
+                  title="Equivalent paid-plan API cost; actual free-tier charges may be zero.">
+            </span>
+
+            <button type="button"
+                    class="text-button"
+                    id="downloadButton">
+
+              ↓ JSON
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <footer class="page-footer">
+        <span>signal.</span>
+        <span>English &amp; العربية</span>
+      </footer>
+
+    </div>
+
+  </main>
+
+
+  <!-- HOW IT WORKS -->
+
+  <dialog id="helpDialog">
+
+    <div class="dialog-heading">
+
+      <h2>How it works</h2>
+
+      <button type="button"
+              class="secondary"
+              id="closeHelp">
+
+        Close
+
+      </button>
+
+    </div>
+
+    <ol>
+
+      <li>
+        <strong>Find a transcript.</strong>
+        The backend tries YouTube captions,
+        Supadata native captions, then AI transcription.
+        Local Whisper is used only when authorized audio
+        is available.
+      </li>
+
+      <li>
+        <strong>Translate and summarize.</strong>
+        Groq translates transcript chunks and creates
+        timestamped key points from the original text.
+      </li>
+
+      <li>
+        <strong>Reuse results.</strong>
+        SQLite stores transcripts, translations,
+        and summaries. Repeated requests can return
+        without additional API calls.
+      </li>
+
+    </ol>
+
+    <p>
+      Use content you have permission to process.
+      Estimated costs are paid-plan equivalents, not a bill.
+      This is a local proof of concept.
+    </p>
+
+  </dialog>
+
+  <div id="toast"
+       role="status"
+       class="toast"
+       hidden>
+  </div>
+
+
+  <!-- EXISTING APPLICATION SCRIPT -->
+
+  <script src="/static/app.js"></script>
+
+
+  <!-- CUSTOM LANGUAGE DROPDOWN -->
+
+  <script>
+    (() => {
+
+      const language = document.getElementById("language");
+      const picker = document.getElementById("languagePicker");
+      const trigger = document.getElementById("languageTrigger");
+      const menu = document.getElementById("languageMenu");
+      const current = document.getElementById("languageCurrent");
+
+      const options = [
+        ...menu.querySelectorAll(".language-option")
+      ];
+
+      function syncLanguage() {
+
+        current.textContent =
+          language.value === "ar"
+            ? "العربية · Arabic"
+            : "English";
+
+        options.forEach(option => {
+
+          const selected =
+            option.dataset.value === language.value;
+
+          option.classList.toggle("selected", selected);
+
+          option.setAttribute(
+            "aria-selected",
+            String(selected)
+          );
+
+        });
+
+      }
+
+      function setMenu(open) {
+
+        menu.hidden = !open;
+
+        trigger.setAttribute(
+          "aria-expanded",
+          String(open)
+        );
+
+      }
+
+      trigger.addEventListener("click", () => {
+        setMenu(menu.hidden);
+      });
+
+      options.forEach(option => {
+
+        option.addEventListener("click", () => {
+
+          language.value = option.dataset.value;
+
+          language.dispatchEvent(
+            new Event("change", { bubbles: true })
+          );
+
+          syncLanguage();
+          setMenu(false);
+
+          trigger.focus();
+
+        });
+
+      });
+
+      document.addEventListener("click", event => {
+
+        if (!picker.contains(event.target)) {
+          setMenu(false);
+        }
+
+      });
+
+      picker.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+
+          setMenu(false);
+          trigger.focus();
+
+        }
+
+        if (
+          event.key === "ArrowDown" ||
+          event.key === "ArrowUp"
+        ) {
+
+          event.preventDefault();
+
+          setMenu(true);
+
+          let index = options.indexOf(
+            document.activeElement
+          );
+
+          if (index < 0) {
+
+            index = options.findIndex(
+              option =>
+                option.dataset.value === language.value
+            );
+
+          } else {
+
+            index = (
+              index +
+              (event.key === "ArrowDown" ? 1 : -1) +
+              options.length
+            ) % options.length;
+
+          }
+
+          options[index].focus();
+
+        }
+
+      });
+
+      language.addEventListener("change", syncLanguage);
+
+      document
+        .getElementById("videoForm")
+        .addEventListener("reset", () => {
+
+          queueMicrotask(() => {
+
+            setMenu(false);
+            syncLanguage();
+
+          });
+
+        });
+
+      syncLanguage();
+
+    })();
+  </script>
+
+</body>
+</html>
